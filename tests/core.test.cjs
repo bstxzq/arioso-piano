@@ -1,0 +1,24 @@
+const fs = require('fs'), vm = require('vm'), assert = require('node:assert/strict');
+const html = fs.readFileSync('index.html', 'utf8');
+const core = html.match(/<script id="piano-core">([\s\S]*?)<\/script>/)[1];
+const C = vm.runInNewContext(core + '\nPianoCore;');
+let checks=0;
+function test(name,fn){fn();checks++;console.log('✓ '+name);}
+let seed=157;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/2**32;};
+function wave(m,sr,{cents=0,harmonics=false,noise=0}={}){const f=C.freq(m+cents/100);return Float32Array.from({length:4096},(_,i)=>.15*Math.sin(2*Math.PI*f*i/sr)+(harmonics?.08*Math.sin(4*Math.PI*f*i/sr)+.045*Math.sin(6*Math.PI*f*i/sr):0)+(random()-.5)*noise);}
+test('48/44.1kHz: all pitches C2–C6 within 8 cents, with harmonics/noise',()=>{let worst=0;for(const sr of [44100,48000])for(let m=36;m<=84;m++)for(const rich of [false,true]){const p=C.yin(wave(m,sr,{harmonics:rich,noise:.006}),sr);assert.ok(p,`${sr}: ${m}`);const err=Math.abs((p.midi-m)*100);worst=Math.max(worst,err);assert.ok(err<8,`${sr}: ${m} ${err}c`);}console.log('  worst error '+worst.toFixed(2)+' cents');});
+test('detuning is preserved, not rounded before judgement',()=>{for(const cents of [-65,-40,40,65]){const p=C.yin(wave(53,48000,{cents}),48000);assert.ok(Math.abs((p.midi-53)*100-cents)<3);const j=C.judge([{p:53,beat:0}],['pending'],p.midi,1,1,1,0);assert.equal(j.kind,Math.abs(cents)>50?'wrong':'hit');}});
+test('silence has no pitch',()=>assert.equal(C.yin(new Float32Array(4096),48000),null));
+test('sustained note produces one onset, repeated notes require a new attack',()=>{const o=new C.Onsets();let n=0;for(let i=0;i<80;i++)if(o.update({midi:48,confidence:1},.1,i*.025,.01))n++;assert.equal(n,1);for(let i=80;i<84;i++)o.update(null,0,i*.025,.01);for(let i=84;i<88;i++)if(o.update({midi:48,confidence:1},.1,i*.025,.01))n++;assert.equal(n,2);});
+test('rising attack followed by sustained sound cannot retrigger',()=>{const o=new C.Onsets();let n=0;for(let i=0;i<100;i++)if(o.update({midi:71,confidence:1},Math.min(.2,.01+i*.02),i*.025,.008))n++;assert.equal(n,1);});
+test('same pitch can retrigger after a clear energy dip without silence',()=>{const o=new C.Onsets();let n=0;const energy=[...Array(12).fill(.2),.14,.1,.07,.05,.05,.12,.2,.2];for(let i=0;i<energy.length;i++)if(o.update({midi:71,confidence:1},energy[i],i*.025,.008))n++;assert.equal(n,2);});
+test('legato pitch change emits an onset after stable frames',()=>{const o=new C.Onsets();const p=m=>({midi:m,confidence:1});o.update(p(48),.1,0,.01);assert.ok(o.update(p(48),.1,.025,.01));o.update(p(50),.1,.4,.01);assert.ok(o.update(p(50),.1,.425,.01));});
+test('positive latency corrects late input',()=>assert.equal(C.judge([{p:58,beat:0}],['pending'],58,1.18,1,1,80).kind,'hit'));
+test('an onset outside timing window does not match a distant future note',()=>assert.equal(C.judge([{p:58,beat:0}],['pending'],58,.2,1,1,0).kind,'outside'));
+test('missed note cannot later become a hit',()=>assert.equal(C.judge([{p:58,beat:0}],['miss'],58,1,1,1,0).kind,'outside'));
+test('all missed earns zero stars; perfect play earns three',()=>{const r={hit:0,wrong:0,total:6,errors:[]};assert.equal(C.grade(r,'rhythm').stars,0);r.hit=6;r.errors=Array(6).fill(0);assert.equal(C.grade(r,'rhythm').stars,3);assert.equal(C.grade(r,'wait').rhythm,null);r.wrong=6;assert.equal(C.grade(r,'wait').passed,false);});
+test('Arioso ties merge for onset matching and demo, but not across repeat boundaries',()=>{const ns=C.flatten(C.defaultScore,0,21);assert.equal(C.defaultScore.bars.length,22);assert.equal(ns[0].p,71);assert.equal(ns[0].d,2.5);assert.equal(ns.at(-1).p,67);assert.equal(ns.at(-1).d,8);const loop=C.flatten(C.defaultScore,20,21,3);assert.equal(loop.length,3);assert.equal(loop[1].beat,8);assert.equal(loop[1].lap,1);const fragment=C.flatten(C.defaultScore,3,3);assert.equal(fragment[0].p,72);assert.equal(fragment[0].beat,0);});
+test('Arioso source spelling and timing checks',()=>{const s=C.defaultScore;assert.equal(s.clef,'treble');assert.equal(s.fifths,1);assert.equal(s.bars[3][2].p,78);assert.equal(s.bars[5][3].p,78);assert.equal(s.bars[17][4].p,65);assert.equal(s.bars[17][4].spelling,'F4');assert.equal(s.bars[12][0].tieIn,undefined);assert.equal(s.bars[4].at(-1).b+s.bars[4].at(-1).d,2);assert.equal(C.levels(s).length,8);});
+test('invalid stored settings fall back safely',()=>{assert.equal(C.settings(null).latency,30);assert.equal(C.settings({latency:'oops'}).latency,30);assert.equal(C.settings({threshold:1000}).threshold,60);});
+test('import rejects polyphonic overlap and invalid rhythm',()=>{const s=JSON.parse(JSON.stringify(C.defaultScore));s.bars[0][1].b=0;assert.throws(()=>C.validateScore(s));s.bars[0][1].b=2;s.bars[0][1].d=.3;assert.throws(()=>C.validateScore(s));});
+console.log(checks+' core checks passed');

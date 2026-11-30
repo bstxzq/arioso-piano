@@ -1,0 +1,242 @@
+{
+  "height": 260,
+  "trebleTop": 54,
+  "bassTop": 166,
+  "source": "https://www.tanqin123.com/qiyue/gangqin/614995.html",
+  "bars": [
+    {
+      "width": 311,
+      "image": "scores/ribbon/bar-01.png",
+      "anchors": [
+        23,
+        154,
+        195,
+        235,
+        276
+      ]
+    },
+    {
+      "width": 313,
+      "image": "scores/ribbon/bar-02.png",
+      "anchors": [
+        34,
+        157,
+        199,
+        240,
+        280
+      ]
+    },
+    {
+      "width": 290,
+      "image": "scores/ribbon/bar-03.png",
+      "anchors": [
+        42,
+        87,
+        128,
+        169
+      ]
+    },
+    {
+      "width": 339,
+      "image": "scores/ribbon/bar-04.png",
+      "anchors": [
+        17,
+        60,
+        101,
+        141,
+        181,
+        260,
+        300
+      ]
+    },
+    {
+      "width": 316,
+      "image": "scores/ribbon/bar-05.png",
+      "anchors": [
+        16,
+        66,
+        106
+      ]
+    },
+    {
+      "width": 339,
+      "image": "scores/ribbon/bar-06.png",
+      "anchors": [
+        30,
+        159,
+        199,
+        239,
+        279
+      ]
+    },
+    {
+      "width": 349,
+      "image": "scores/ribbon/bar-07.png",
+      "anchors": [
+        34,
+        184,
+        230,
+        274,
+        318
+      ]
+    },
+    {
+      "width": 322,
+      "image": "scores/ribbon/bar-08.png",
+      "anchors": [
+        30,
+        160,
+        203,
+        245,
+        286
+      ]
+    },
+    {
+      "width": 323,
+      "image": "scores/ribbon/bar-09.png",
+      "anchors": [
+        31,
+        162,
+        204,
+        246,
+        288
+      ]
+    },
+    {
+      "width": 320,
+      "image": "scores/ribbon/bar-10.png",
+      "anchors": [
+        33,
+        163,
+        204,
+        245,
+        287
+      ]
+    },
+    {
+      "width": 336,
+      "image": "scores/ribbon/bar-11.png",
+      "anchors": [
+        35,
+        80,
+        123,
+        167,
+        211
+      ]
+    },
+    {
+      "width": 338,
+      "image": "scores/ribbon/bar-12.png",
+      "anchors": [
+        29,
+        72,
+        115,
+        157,
+        200,
+        314
+      ]
+    },
+    {
+      "width": 310,
+      "image": "scores/ribbon/bar-13.png",
+      "anchors": [
+        18
+      ]
+    },
+    {
+      "width": 341,
+      "image": "scores/ribbon/bar-14.png",
+      "anchors": [
+        36,
+        180,
+        224,
+        268,
+        312
+      ]
+    },
+    {
+      "width": 343,
+      "image": "scores/ribbon/bar-15.png",
+      "anchors": [
+        33,
+        163,
+        206,
+        249,
+        293
+      ]
+    },
+    {
+      "width": 305,
+      "image": "scores/ribbon/bar-16.png",
+      "anchors": [
+        17,
+        87,
+        130,
+        172
+      ]
+    },
+    {
+      "width": 336,
+      "image": "scores/ribbon/bar-17.png",
+      "anchors": [
+        25,
+        67,
+        109,
+        152,
+        194,
+        259,
+        302
+      ]
+    },
+    {
+      "width": 353,
+      "image": "scores/ribbon/bar-18.png",
+      "anchors": [
+        22,
+        64,
+        106,
+        148,
+        190,
+        274,
+        316
+      ]
+    },
+    {
+      "width": 274,
+      "image": "scores/ribbon/bar-19.png",
+      "anchors": [
+        22,
+        58,
+        93,
+        129,
+        169
+      ]
+    },
+    {
+      "width": 290,
+      "image": "scores/ribbon/bar-20.png",
+      "anchors": [
+        46,
+        82,
+        119,
+        156,
+        192,
+        266
+      ]
+    },
+    {
+      "width": 265,
+      "image": "scores/ribbon/bar-21.png",
+      "anchors": [
+        26
+      ]
+    },
+    {
+      "width": 165,
+      "image": "scores/ribbon/bar-22.png",
+      "anchors": [
+        26
+      ]
+    }
+  ]
+}
