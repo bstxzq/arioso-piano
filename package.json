@@ -1,0 +1,10 @@
+{
+  "name": "arioso-piano",
+  "version": "4.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-browser.cjs",
+    "test": "node tests/core.test.cjs && node tests/flow.test.cjs && node tests/compat.test.cjs"
+  },
+  "devDependencies": {"esbuild": "0.28.1"}
+}

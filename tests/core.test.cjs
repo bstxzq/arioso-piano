@@ -1,6 +1,5 @@
 const fs = require('fs'), vm = require('vm'), assert = require('node:assert/strict');
-const html = fs.readFileSync('index.html', 'utf8');
-const core = html.match(/<script id="piano-core">([\s\S]*?)<\/script>/)[1];
+const core = fs.readFileSync('piano-core.js', 'utf8');
 const C = vm.runInNewContext(core + '\nPianoCore;');
 let checks=0;
 function test(name,fn){fn();checks++;console.log('✓ '+name);}

@@ -33,3 +33,16 @@
 - 上一版 36 项主流程与 19 项补充回归通过；合成信号识音与评分检查 15 项通过。
 - 截图位于 output/playwright/grand-*.png；动态预览为 output/playwright/flowing-grand-staff.gif；专项机器结果为 output/browser-flow-results.json。
 - 原始双手记谱来自用户指定的两页原谱；评分保持右手主旋律，未声称支持麦克风双手和弦识别。
+
+## iOS 12.5 / iPad 更新验证（2026-12-02）
+
+用户确认设备为 iOS 12.5。浏览器发布入口改为 app-compat.js，使用固定版本 esbuild 编译到 Safari 12；运行时补齐该年代缺失的 API。源码保留在 browser-compat.js、piano-core.js、piano-app.js、score-flow.js 和 tablet-keyboard.js。
+
+- `npm run build` 和 `npm test` 通过：原 15 项识音、6 项谱带检查，以及构建一致性、视口高度、平板识别和缺失 API 回退验证。
+- Chromium 流动谱面 28 项回归通过；节奏、导入、校准、备份等 19 项回归通过。
+- WebKit 完整 37 项 iPad 专项验证通过。模拟移除 Array/String.at、flat、Object.fromEntries、Blob.text、globalThis、原生 dialog，并模拟无 flex-gap 和较新 CSS 声明的环境。
+- 1024×768、1024×708、1024×600、768×1024、768×884、744×1000 下，双手谱、iPad 键盘与控制均在视口内；实际可视高度变化可跟随更新。
+- iPad 默认显示 C4–C6 参考键盘，目标与示范音高亮；设置中可隐藏、恢复。桌面网站标识的 iPadOS 仍识别为平板，手机隐藏键盘。
+- 设置/原谱弹窗回退、遮罩、Esc 关闭、FileReader 导入均通过；模拟音频经真实 AnalyserNode → 音高检测 → 判定 → 成绩，准确率100%。
+- WebKit 测试使用页面级 MediaDevices 提供器与已解锁的合成 AudioContext；这不是实际 iOS 12.5 硬件或真琴验证。
+- 机器结果：output/browser-ipad-webkit-results.json；截图：output/playwright/ipad-fixed-final.png 及 ipad-legacy-*.png。

@@ -1,6 +1,6 @@
 # Piano · Arioso BWV 156
 
-手机横屏优先的钢琴练习网页，采用放大的双手五线谱、固定演奏线和横向流动谱带，参考 Flowkey / Simply Piano 的练习布局。无框架、无外部运行依赖，支持离线缓存。
+手机横屏优先的钢琴练习网页，采用放大的双手五线谱、固定演奏线和横向流动谱带，参考 Flowkey / Simply Piano 的练习布局。无框架、无外部运行依赖，支持离线缓存。JavaScript 发布包编译到 Safari / iOS 12 目标，并补齐旧版运行时缺失的方法。
 
 在线使用：https://bstxzq.github.io/arioso-piano/
 
@@ -30,12 +30,12 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - 第 21–22 小节仅取持续的最高声部旋律，不计入下方内声部；左手、踏板、力度、原谱指法请通过顶部“查看双手原谱”参照。
 - 练习页直接显示原谱的左右手大谱表，保留左手和弦、内声部、指法及踏板。识音和评分仍针对右手主旋律；“旋律示范”也播放右手旋律。
 - 原图保留在 scores/；scores/ribbon/ 的双手分小节谱图由 scripts/build_score_ribbon.py 从原谱生成，未根据单声部数据臆造左手。scores/arioso-ribbon.json 与 score-flow.js 保存谱面坐标，用于对齐音频时钟。
-- 右手识音数据在 scores/arioso-right-hand.json，应用内也内嵌该数据。更换曲目需同步内嵌 const defaultScore 与谱带坐标。
+- 右手识音数据在 scores/arioso-right-hand.json，piano-core.js 中也内嵌该数据。更换曲目需同步 const defaultScore 与谱带坐标，然后运行 npm run build。
 - 默认 60–68 BPM 为教学速度，原谱只标 Andante moderato，没有印刷具体 BPM。
 
 ## 功能
 
-- 屏幕键盘已移除，谱面占据主要区域，手机 844×390 下谱线间距超过 8px。
+- 手机隐藏参考键盘，保留大谱面。iPad（含桌面网站标识模式）默认显示 C4–C6 参考键盘，跟随当前目标和示范高亮；可在设置中隐藏。键盘仅作参考，不接收触屏弹奏。
 - 默认节奏游戏：音符从右向左流经固定绿色演奏线；长音期间持续平滑流动。
 - 等音练习：不评节奏，等待当前音；弹对后谱带平滑前进，错音不推进。
 - 命中后高亮对应音符，显示命中/完美提示与连续命中计数，错音或漏音中断连击。
@@ -49,12 +49,17 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - 导入单声部 JSON / 未压缩 MusicXML。支持高/低音谱号，C2–C6；不支持变拍、变调、多声部、连音组、反复展开；MusicXML 延音目前需预先整理。JSON 内置转录支持 tieIn。
 - 练习数据导出、恢复。本版使用独立存储键，不继承旧版不可靠星级。
 
-## 验证
+## 构建与验证
 
 ```sh
-node tests/core.test.cjs
-node tests/flow.test.cjs
+npm ci
+npm run build
+npm test
 ```
+
+修改 browser-compat.js、piano-core.js、piano-app.js、score-flow.js 或 tablet-keyboard.js 后需要重新构建 app-compat.js。发布包和开发源码都保存在仓库中，工作流会重新构建并检查一致性。
+
+旧版适配包括 100vh / 实际可视高度回退、无 flex-gap 间距回退、SVG 图片 xlink 引用、dialog 弹窗回退、Array/String.at / flat / Object.fromEntries / Blob.text / globalThis 补齐，以及 optional chaining 等语法转换。
 
 Playwright CLI 启动本地服务器后：
 
@@ -63,6 +68,7 @@ playwright-cli -s=piano open http://127.0.0.1:8765/index.html
 playwright-cli -s=piano run-code --filename tests/browser-qa.js --raw
 playwright-cli -s=piano run-code --filename tests/browser-extra.js --raw
 playwright-cli -s=piano run-code --filename tests/browser-flow.js --raw
+playwright-cli -s=piano run-code --filename tests/browser-ipad.js --raw
 ```
 
 浏览器测试用合成麦克风输入，覆盖真实 AnalyserNode → YIN → 起音 → 判定 → 结果流程，不是直接调用命中函数。请勿把浏览器模拟验证视为 iOS 真机或真钢琴验证。
@@ -71,6 +77,6 @@ playwright-cli -s=piano run-code --filename tests/browser-flow.js --raw
 
 ## 部署文件
 
-部署 index.html、score-flow.js、manifest.webmanifest、sw.js、icons/、scores/ 即可。页面不使用 CDN，不上传音频。服务工作线程在成功在线加载后缓存本应用与原谱，首次访问需要联网。
+部署 index.html、app-compat.js、score-flow.js、manifest.webmanifest、sw.js、icons/、scores/ 即可。页面不使用 CDN，不上传音频。服务工作线程在成功在线加载后缓存本应用与原谱，首次访问需要联网。
 
 自定义单声部导入谱沿用单声部谱面显示。Arioso 的双手谱带取自指定原谱，不会将任意单声部导入内容伪装成双手谱。

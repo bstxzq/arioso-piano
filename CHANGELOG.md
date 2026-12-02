@@ -1,3 +1,13 @@
+# 旧 iPad 兼容与键盘（2026-12-02）
+
+- 页面高度增加 100vh 和实际可视高度回退，避免旧 Safari 不认识 dvh/svh 时高度塌陷或控制栏被截断。
+- 为无 flex-gap 的旧浏览器补齐间距；为 clamp/min、inset 等布局声明提供基础值，保留手机横屏适配。
+- JavaScript 统一编译为 Safari / iOS 12 目标；补齐 Array/String.at、flat、Object.fromEntries、Blob.text 和 globalThis。
+- 不支持原生 dialog 时提供设置/原谱弹窗回退，包含遮罩、关闭、Esc、焦点循环与焦点返回。
+- 双手谱图同时提供 SVG href 与 xlink:href，避免旧版 SVG 图片引用缺失。
+- iPad 自动显示参考钢琴键盘，目标音、示范音、检测命中会高亮；设置内可关闭。桌面网站标识的 iPadOS 也可识别。
+- 设备浏览器编译目标为 iOS 12 及以上；模拟缺失 API 的浏览器测试并不等同于在实际旧 iPad 硬件上验证。
+
 # 双手流动谱面更新（2026-11-30）
 
 - 移除练习页参考键盘；放大主谱面，同时显示右手和左手。
