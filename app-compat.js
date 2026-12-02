@@ -189,7 +189,7 @@
         }
         function levels(score) {
           const N = score.bars.length, range = (a, b) => Array.from({ length: b - a }, (_, i) => a + i);
-          if (score.id === defaultScore.id && N === 22) return [{ name: "开篇旋律", bars: range(0, 3), bpm: 60 }, { name: "第一处呼吸", bars: range(3, 6), bpm: 60 }, { name: "旋律展开", bars: range(6, 9), bpm: 60 }, { name: "高潮与停留", bars: range(9, 13), bpm: 60 }, { name: "主题再现", bars: range(13, 18), bpm: 64 }, { name: "温柔收尾", bars: range(18, 22), bpm: 60 }, { name: "前半段连奏", bars: range(0, 13), bpm: 64 }, { name: "完整右手旋律", bars: range(0, 22), bpm: 68 }];
+          if (score.id === defaultScore.id && N === 22) return [{ name: "开篇旋律", bars: range(0, 3), bpm: 60 }, { name: "第一处呼吸", bars: range(3, 6), bpm: 60 }, { name: "旋律展开", bars: range(6, 9), bpm: 60 }, { name: "高潮与停留", bars: range(9, 13), bpm: 60 }, { name: "主题再现", bars: range(13, 18), bpm: 64 }, { name: "温柔收尾", bars: range(18, 22), bpm: 60 }, { name: "前半段连奏", bars: range(0, 13), bpm: 64 }, { name: "完整演奏", bars: range(0, 22), bpm: 68 }];
           const out = [];
           for (let i = 0; i < N; i += Math.max(2, Math.ceil(N / 12))) out.push({ name: "第 " + (i + 1) + "–" + Math.min(N, i + Math.max(2, Math.ceil(N / 12))) + " 小节", bars: range(i, Math.min(N, i + Math.max(2, Math.ceil(N / 12)))), bpm: 72 });
           if (N > 2) out.push({ name: "完整演奏", bars: range(0, N), bpm: 80 });
@@ -320,6 +320,151 @@
         }
         return { clamp, freq, midi, name, black, number, settings, defaultScore, validateScore, notationFor, levels, flatten, grade, yin, Onsets, judge };
       })();
+      (function(root) {
+        "use strict";
+        const DATA = { "version": 1, "source": "https://www.tanqin123.com/qiyue/gangqin/614995.html", "left": [[{ "p": 55, "b": 0, "d": 3 }, { "p": 59, "b": 1, "d": 1 }, { "p": 62, "b": 1, "d": 1 }, { "p": 59, "b": 2, "d": 1 }, { "p": 62, "b": 2, "d": 1 }, { "p": 55, "b": 3, "d": 1 }], [{ "p": 54, "b": 0, "d": 3 }, { "p": 57, "b": 1, "d": 1 }, { "p": 62, "b": 1, "d": 1 }, { "p": 57, "b": 2, "d": 1 }, { "p": 62, "b": 2, "d": 1 }, { "p": 54, "b": 3, "d": 1 }], [{ "p": 52, "b": 0, "d": 3 }, { "p": 55, "b": 1, "d": 1 }, { "p": 60, "b": 1, "d": 1 }, { "p": 55, "b": 2, "d": 1 }, { "p": 60, "b": 2, "d": 1 }, { "p": 52, "b": 3, "d": 1 }], [{ "p": 50, "b": 0, "d": 3 }, { "p": 54, "b": 1, "d": 1 }, { "p": 57, "b": 1, "d": 1 }, { "p": 54, "b": 2, "d": 1 }, { "p": 57, "b": 2, "d": 1 }, { "p": 50, "b": 3, "d": 1 }], [{ "p": 55, "b": 0, "d": 3 }, { "p": 59, "b": 1, "d": 1 }, { "p": 62, "b": 1, "d": 1 }, { "p": 59, "b": 2, "d": 2 }, { "p": 62, "b": 2, "d": 2 }, { "p": 54, "b": 3, "d": 1 }], [{ "p": 52, "b": 0, "d": 3 }, { "p": 55, "b": 1, "d": 1 }, { "p": 59, "b": 1, "d": 1 }, { "p": 55, "b": 2, "d": 2 }, { "p": 59, "b": 2, "d": 2 }, { "p": 50, "b": 3, "d": 1 }], [{ "p": 49, "b": 0, "d": 4 }, { "p": 52, "b": 1, "d": 1 }, { "p": 57, "b": 1, "d": 1 }, { "p": 52, "b": 2, "d": 2 }, { "p": 57, "b": 2, "d": 2 }], [{ "p": 50, "b": 0, "d": 4 }, { "p": 54, "b": 1, "d": 1 }, { "p": 57, "b": 1, "d": 1 }, { "p": 54, "b": 2, "d": 2 }, { "p": 57, "b": 2, "d": 2 }], [{ "p": 47, "b": 0, "d": 4 }, { "p": 50, "b": 1, "d": 1 }, { "p": 55, "b": 1, "d": 1 }, { "p": 50, "b": 2, "d": 2 }, { "p": 55, "b": 2, "d": 2 }], [{ "p": 49, "b": 0, "d": 4 }, { "p": 52, "b": 1, "d": 1 }, { "p": 57, "b": 1, "d": 1 }, { "p": 52, "b": 2, "d": 2 }, { "p": 57, "b": 2, "d": 2 }], [{ "p": 50, "b": 0, "d": 1 }, { "p": 57, "b": 0, "d": 1 }, { "p": 52, "b": 1, "d": 1 }, { "p": 55, "b": 1, "d": 1 }, { "p": 54, "b": 2, "d": 2 }, { "p": 57, "b": 2, "d": 1 }, { "p": 61, "b": 3, "d": 1 }], [{ "p": 55, "b": 0, "d": 1 }, { "p": 59, "b": 0, "d": 1 }, { "p": 52, "b": 1, "d": 1 }, { "p": 57, "b": 2, "d": 1 }, { "p": 45, "b": 3, "d": 1 }, { "p": 55, "b": 3, "d": 1 }], [{ "p": 50, "b": 0, "d": 4 }, { "p": 54, "b": 0, "d": 4 }, { "p": 57, "b": 1, "d": 1 }, { "p": 59, "b": 2, "d": 1 }, { "p": 60, "b": 3, "d": 1 }], [{ "p": 55, "b": 0, "d": 3 }, { "p": 59, "b": 1, "d": 1 }, { "p": 62, "b": 1, "d": 1 }, { "p": 59, "b": 2, "d": 1 }, { "p": 62, "b": 2, "d": 1 }, { "p": 55, "b": 3, "d": 1 }], [{ "p": 54, "b": 0, "d": 3 }, { "p": 57, "b": 1, "d": 1 }, { "p": 62, "b": 1, "d": 1 }, { "p": 57, "b": 2, "d": 1 }, { "p": 62, "b": 2, "d": 1 }, { "p": 54, "b": 3, "d": 1 }], [{ "p": 52, "b": 0, "d": 3 }, { "p": 55, "b": 1, "d": 1 }, { "p": 60, "b": 1, "d": 1 }, { "p": 55, "b": 2, "d": 1 }, { "p": 60, "b": 2, "d": 1 }, { "p": 52, "b": 3, "d": 1 }], [{ "p": 50, "b": 0, "d": 3 }, { "p": 54, "b": 1, "d": 1 }, { "p": 57, "b": 1, "d": 1 }, { "p": 54, "b": 2, "d": 1 }, { "p": 57, "b": 2, "d": 1 }, { "p": 50, "b": 3, "d": 1 }], [{ "p": 55, "b": 0, "d": 1 }, { "p": 50, "b": 1, "d": 1 }, { "p": 47, "b": 2, "d": 1 }, { "p": 43, "b": 3, "d": 1 }], [{ "p": 48, "b": 0, "d": 2 }, { "p": 49, "b": 2, "d": 2 }, { "p": 55, "b": 0, "d": 1 }, { "p": 57, "b": 1, "d": 1 }, { "p": 58, "b": 2, "d": 1 }, { "p": 52, "b": 3, "d": 1 }], [{ "p": 50, "b": 0, "d": 2 }, { "p": 50, "b": 2, "d": 2 }, { "p": 59, "b": 0, "d": 2 }, { "p": 60, "b": 2, "d": 2 }], [{ "p": 55, "b": 0, "d": 4 }, { "p": 59, "b": 0, "d": 1 }, { "p": 60, "b": 1, "d": 1 }, { "p": 59, "b": 2, "d": 1 }, { "p": 57, "b": 3, "d": 1 }], [{ "p": 55, "b": 0, "d": 4, "tieIn": true }, { "p": 59, "b": 0, "d": 4 }]], "rightInner": [[], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [{ "p": 62, "b": 1, "d": 0.5 }, { "p": 64, "b": 1.5, "d": 0.5 }, { "p": 62, "b": 2, "d": 0.5 }, { "p": 64, "b": 2.5, "d": 0.5 }, { "p": 60, "b": 3, "d": 1 }], [{ "p": 62, "b": 0, "d": 4 }]] };
+        function available(score) {
+          return score.id === PianoCore.defaultScore.id && JSON.stringify(score.bars) === JSON.stringify(PianoCore.validateScore(PianoCore.defaultScore).bars);
+        }
+        function events(score, start, end, repeat = 1, part = "both") {
+          const out = [], span = (end - start + 1) * score.meter[0] * 4 / score.meter[1];
+          for (let lap = 0; lap < repeat; lap++) for (let bar = start; bar <= end; bar++) {
+            const tracks = part === "right" ? [["R", score.bars[bar]]] : part === "left" ? [["L", DATA.left[bar]]] : [["R", score.bars[bar]], ["L", DATA.left[bar]], ["I", DATA.rightInner[bar]]];
+            for (const track of tracks) {
+              const hand = track[0] === "L" ? "left" : "right", kind = track[0];
+              (track[1] || []).forEach((n, index) => {
+                const beat = lap * span + (bar - start) * 4 + n.b, key = kind === "R" ? "note-" + lap + "-" + bar + "-" + index : "note-" + kind + "-" + lap + "-" + bar + "-" + index;
+                const previous = out.filter((e) => e.hand === hand && e.p === n.p && e.lap === lap && Math.abs(e.beat + e.d - beat) < 5e-3).at(-1);
+                if (n.tieIn && previous) previous.d += n.d;
+                else out.push({ ...n, hand, kind, index, bar, lap, beat, key });
+              });
+            }
+          }
+          return out.sort((a, b) => a.beat - b.beat || (a.hand === "right" ? 0 : 1) - (b.hand === "right" ? 0 : 1) || a.p - b.p);
+        }
+        function groups(score, start, end, repeat = 1, part = "both") {
+          if (!available(score) || part === "right") return PianoCore.flatten(score, start, end, repeat).map((n) => ({ ...n, pitches: [n.p], right: [n.p], left: [], events: [{ ...n, hand: "right", kind: "R", key: "note-" + n.lap + "-" + n.bar + "-" + n.index }] }));
+          const out = [];
+          for (const e of events(score, start, end, repeat, part)) {
+            let group = out.at(-1);
+            if (!group || Math.abs(group.beat - e.beat) > 5e-3) {
+              group = { p: e.p, beat: e.beat, d: e.d, bar: e.bar, index: e.index, lap: e.lap, pitches: [], right: [], left: [], events: [] };
+              out.push(group);
+            }
+            if (!group.pitches.includes(e.p)) group.pitches.push(e.p);
+            if (!group[e.hand].includes(e.p)) group[e.hand].push(e.p);
+            group.events.push(e);
+            group.d = Math.max(group.d, e.d);
+          }
+          return out;
+        }
+        function sounding(list, beat) {
+          const right = [], left = [];
+          for (const e of list) if (beat >= e.beat - 1e-3 && beat < e.beat + e.d - 1e-3) {
+            const hand = e.hand === "left" ? left : right;
+            if (!hand.includes(e.p)) hand.push(e.p);
+          }
+          return { right: right.sort((a, b) => a - b), left: left.sort((a, b) => a - b) };
+        }
+        function keyRange(list) {
+          const pitches = list.map((n) => n.p);
+          return { min: Math.max(36, Math.floor(Math.min(...pitches) / 12) * 12), max: Math.min(84, Math.ceil((Math.max(...pitches) + 1) / 12) * 12) };
+        }
+        root.PianoHands = { DATA, available, events, groups, sounding, keyRange };
+      })(globalThis);
+      (function(root) {
+        "use strict";
+        const weights = [1, 0.28, 0.12, 0.055, 0.025, 0.012];
+        class Chords {
+          constructor(sampleRate, fftSize, min = 43, max = 83) {
+            this.sr = sampleRate;
+            this.size = fftSize;
+            this.min = min;
+            this.max = max;
+            this.templates = [];
+            this.last = [];
+            this.peak = [];
+            this.armed = [];
+            this.frames = [];
+            this.seen = /* @__PURE__ */ new Map();
+            this.linear = new Float32Array(fftSize / 2);
+            this.residual = new Float32Array(fftSize / 2);
+            this.reset();
+            for (let p = min; p <= max; p++) {
+              const sparse = /* @__PURE__ */ new Map();
+              for (let h = 1; h <= weights.length; h++) {
+                const bin = 440 * 2 ** ((p - 69) / 12) * h / sampleRate * fftSize;
+                if (bin >= fftSize / 2 - 3) break;
+                for (let k = Math.floor(bin) - 2; k <= Math.ceil(bin) + 2; k++) {
+                  const x = k - bin;
+                  const sinc = (z) => Math.abs(z) < 1e-7 ? 1 : Math.sin(Math.PI * z) / (Math.PI * z);
+                  const value = Math.max(0, 0.42 * sinc(x) + 0.25 * (sinc(x - 1) + sinc(x + 1)) + 0.04 * (sinc(x - 2) + sinc(x + 2))) / 0.42 * weights[h - 1];
+                  if (k > 0 && value > 0) sparse.set(k, (sparse.get(k) || 0) + value);
+                }
+              }
+              const bins = Array.from(sparse.keys()), values = bins.map((k) => sparse.get(k));
+              this.templates.push({ p, bins, values, norm: values.reduce((s, v) => s + v * v, 0) });
+            }
+            this.coef = new Float32Array(this.templates.length);
+          }
+          reset() {
+            this.seen.clear();
+            this.last.fill(0);
+            this.peak.fill(0);
+            this.armed.fill(true);
+            this.frames.fill(0);
+          }
+          fit(db) {
+            for (let k = 0; k < db.length; k++) this.linear[k] = Number.isFinite(db[k]) ? 10 ** (db[k] / 20) : 0;
+            this.residual.set(this.linear);
+            this.coef.fill(0);
+            for (let iter = 0; iter < 7; iter++) for (let j = 0; j < this.templates.length; j++) {
+              const t = this.templates[j];
+              let dot = 0;
+              for (let k = 0; k < t.bins.length; k++) dot += t.values[k] * this.residual[t.bins[k]];
+              const old = this.coef[j], next = Math.max(0, old + dot / t.norm), change = next - old;
+              if (Math.abs(change) < 1e-7) continue;
+              this.coef[j] = next;
+              for (let k = 0; k < t.bins.length; k++) this.residual[t.bins[k]] -= change * t.values[k];
+            }
+            return this.coef;
+          }
+          update(db, time, threshold) {
+            const amplitudes = this.fit(db), strongest = Math.max(...amplitudes), gate = Math.max(1e-3, threshold * 0.15, strongest * 0.075), attacks = [];
+            for (let j = 0; j < amplitudes.length; j++) {
+              let amp = amplitudes[j], p = this.min + j;
+              const lower = p - 12 - this.min;
+              if (lower >= 0 && amp < amplitudes[lower] * 0.32) amp = 0;
+              this.peak[j] = Math.max(this.peak[j] || 0, amp);
+              if (amp < gate * 0.55 || amp < this.peak[j] * 0.42) {
+                this.armed[j] = true;
+                this.frames[j] = 0;
+                this.peak[j] = amp;
+              }
+              if (amp > gate) {
+                this.frames[j] = (this.frames[j] || 0) + 1;
+                if (this.frames[j] >= 2 && this.armed[j] !== false) {
+                  this.seen.set(p, time);
+                  attacks.push(p);
+                  this.armed[j] = false;
+                  this.peak[j] = amp;
+                }
+              }
+              this.last[j] = amp;
+            }
+            return attacks;
+          }
+          match(pitches, earliest, latest) {
+            const times = pitches.map((p) => this.seen.get(p));
+            if (times.some((t) => t == null || t < earliest || t > latest) || Math.max(...times) - Math.min(...times) > 0.2) return null;
+            return times.reduce((a, b) => a + b, 0) / times.length;
+          }
+          consume() {
+            this.seen.clear();
+          }
+        }
+        root.PianoChords = Chords;
+      })(globalThis);
       (function(global) {
         "use strict";
         const SOURCE = { "height": 260, "trebleTop": 54, "bassTop": 166, "source": "https://www.tanqin123.com/qiyue/gangqin/614995.html", "bars": [{ "width": 311, "image": "scores/ribbon/bar-01.png", "anchors": [23, 154, 195, 235, 276] }, { "width": 313, "image": "scores/ribbon/bar-02.png", "anchors": [34, 157, 199, 240, 280] }, { "width": 290, "image": "scores/ribbon/bar-03.png", "anchors": [42, 87, 128, 169] }, { "width": 339, "image": "scores/ribbon/bar-04.png", "anchors": [17, 60, 101, 141, 181, 260, 300] }, { "width": 316, "image": "scores/ribbon/bar-05.png", "anchors": [16, 66, 106] }, { "width": 339, "image": "scores/ribbon/bar-06.png", "anchors": [30, 159, 199, 239, 279] }, { "width": 349, "image": "scores/ribbon/bar-07.png", "anchors": [34, 184, 230, 274, 318] }, { "width": 322, "image": "scores/ribbon/bar-08.png", "anchors": [30, 160, 203, 245, 286] }, { "width": 323, "image": "scores/ribbon/bar-09.png", "anchors": [31, 162, 204, 246, 288] }, { "width": 320, "image": "scores/ribbon/bar-10.png", "anchors": [33, 163, 204, 245, 287] }, { "width": 336, "image": "scores/ribbon/bar-11.png", "anchors": [35, 80, 123, 167, 211] }, { "width": 338, "image": "scores/ribbon/bar-12.png", "anchors": [29, 72, 115, 157, 200, 314] }, { "width": 310, "image": "scores/ribbon/bar-13.png", "anchors": [18] }, { "width": 341, "image": "scores/ribbon/bar-14.png", "anchors": [36, 180, 224, 268, 312] }, { "width": 343, "image": "scores/ribbon/bar-15.png", "anchors": [33, 163, 206, 249, 293] }, { "width": 305, "image": "scores/ribbon/bar-16.png", "anchors": [17, 87, 130, 172] }, { "width": 336, "image": "scores/ribbon/bar-17.png", "anchors": [25, 67, 109, 152, 194, 259, 302] }, { "width": 353, "image": "scores/ribbon/bar-18.png", "anchors": [22, 64, 106, 148, 190, 274, 316] }, { "width": 274, "image": "scores/ribbon/bar-19.png", "anchors": [22, 58, 93, 129, 169] }, { "width": 290, "image": "scores/ribbon/bar-20.png", "anchors": [46, 82, 119, 156, 192, 266] }, { "width": 265, "image": "scores/ribbon/bar-21.png", "anchors": [26] }, { "width": 165, "image": "scores/ribbon/bar-22.png", "anchors": [26] }] };
@@ -393,6 +538,15 @@
               if (this.names) svg += '<text class="flow-note-name" x="' + n.x + '" y="128" text-anchor="middle">' + safe(noteName(n)) + "</text>";
               svg += "</g>";
             }
+            if (typeof PianoHands !== "undefined" && PianoHands.available(this.score)) for (const seg of p.segments) {
+              for (const track of [["L", PianoHands.DATA.left[seg.bar]], ["I", PianoHands.DATA.rightInner[seg.bar]]]) {
+                const kind = track[0];
+                (track[1] || []).forEach((n, index) => {
+                  const name = noteName(n), step = steps[name[0]] + 7 * Number(name.at(-1)), y = kind === "L" ? SOURCE.bassTop + (26 - step) * 5.9 : noteY(n), x = atBeat(p, seg.beat + n.b);
+                  svg += '<g class="flow-note hand-' + (kind === "L" ? "left" : "right") + '" id="note-' + kind + "-" + seg.lap + "-" + seg.bar + "-" + index + '"><ellipse class="note-halo" cx="' + x + '" cy="' + y + '" rx="12" ry="11"/></g>';
+                });
+              }
+            }
             svg += '</g><rect x="' + this.left + '" y="0" width="' + Math.max(0, this.line - this.left - 8) + '" height="' + h + '" fill="url(#scorePast)"/><rect x="' + (w - 25) + '" y="0" width="25" height="' + h + '" fill="url(#scoreRightFade)"/></g>';
             svg += '<g class="fixed-clefs"><rect x="0" y="0" width="' + this.left + '" height="' + h + '" fill="#faf8f2"/><image href="scores/ribbon/clefs.png" xlink:href="scores/ribbon/clefs.png" x="18" y="' + top + '" width="' + 105 * scale + '" height="' + SOURCE.height * scale + '"/><text x="18" y="' + (top + 14 * scale) + '" class="hand-label">右手</text><text x="18" y="' + (top + 145 * scale) + '" class="hand-label">左手</text></g>';
             const y1 = top + 28 * scale, y2 = top + 235 * scale;
@@ -411,10 +565,16 @@
           active(n) {
             var _a;
             this.root.querySelectorAll(".flow-note.active").forEach((e) => e.classList.remove("active"));
-            if (n) (_a = this.root.querySelector("#note-" + (n.lap || 0) + "-" + n.bar + "-" + n.index)) == null ? void 0 : _a.classList.add("active");
+            if (n) {
+              const events = n.events || [n];
+              for (const event of events) {
+                const key = event.key || "note-" + (event.lap || 0) + "-" + event.bar + "-" + event.index;
+                (_a = this.root.querySelector("#" + key)) == null ? void 0 : _a.classList.add("active");
+              }
+            }
           }
           mark(n, status) {
-            const e = this.root.querySelector("#note-" + (n.lap || 0) + "-" + n.bar + "-" + n.index);
+            const key = n.key || "note-" + (n.lap || 0) + "-" + n.bar + "-" + n.index, e = this.root.querySelector("#" + key);
             if (e) {
               e.classList.remove("hit", "miss", "wrong");
               e.classList.add(status);
@@ -422,7 +582,9 @@
           }
           restore(session) {
             if (session == null ? void 0 : session.status) session.notes.forEach((n, i) => {
-              if (session.status[i] !== "pending") this.mark(n, session.status[i]);
+              if (session.status[i] !== "pending") {
+                for (const event of n.events || [n]) this.mark(event, session.status[i]);
+              }
             });
           }
           pulse(ok) {
@@ -441,33 +603,45 @@
           constructor(container, caption) {
             this.container = container;
             this.caption = caption;
-            this.target = null;
             this.timer = 0;
-            this.build();
+            this.signature = "";
+            this.min = 0;
+            this.max = 0;
+            this.setRange(36, 84);
           }
-          build() {
+          setRange(min, max) {
+            if (min === this.min && max === this.max) return;
+            this.min = min;
+            this.max = max;
+            this.signature = "";
             const white = [];
-            for (let n = 60; n <= 84; n++) if (!PianoCore.black(n)) white.push(n);
-            this.container.innerHTML = white.map((n) => '<div class="piano-white" data-midi="' + n + '"><span class="piano-key-name">' + (n % 12 === 0 ? PianoCore.name(n) : PianoCore.name(n).slice(0, -1)) + '</span><i class="piano-key-dot"></i></div>').join("");
-            for (let n = 60; n <= 84; n++) if (PianoCore.black(n)) {
+            for (let n = min; n <= max; n++) if (!PianoCore.black(n)) white.push(n);
+            this.container.innerHTML = white.map((n) => '<div class="piano-white" data-midi="' + n + '"><span class="piano-key-name">' + (n % 12 === 0 ? PianoCore.name(n) : PianoCore.name(n).slice(0, -1)) + '</span><i class="piano-key-dot right-dot"></i><i class="piano-key-dot left-dot"></i></div>').join("");
+            for (let n = min; n <= max; n++) if (PianoCore.black(n)) {
               const key = document.createElement("div"), before = white.filter((m) => m < n).length;
               key.className = "piano-black";
               key.dataset.midi = n;
               key.style.width = 0.62 / white.length * 100 + "%";
               key.style.left = (before - 0.31) / white.length * 100 + "%";
-              key.innerHTML = '<i class="piano-key-dot"></i>';
+              key.innerHTML = '<i class="piano-key-dot right-dot"></i><i class="piano-key-dot left-dot"></i>';
               this.container.appendChild(key);
             }
           }
-          setTarget(n) {
-            this.container.querySelectorAll(".target").forEach((e) => e.classList.remove("target"));
-            this.target = n;
-            if (n != null) {
-              const key = this.container.querySelector('[data-midi="' + n + '"]');
-              if (key) key.classList.add("target");
+          setHands(hands) {
+            const signature = hands.left.join(",") + "|" + hands.right.join(",");
+            if (signature === this.signature) return;
+            this.signature = signature;
+            this.container.querySelectorAll(".target").forEach((e) => e.classList.remove("target", "hand-left", "hand-right", "hand-both"));
+            for (const p of new Set(hands.left.concat(hands.right))) {
+              const key = this.container.querySelector('[data-midi="' + p + '"]');
+              if (key) key.classList.add("target", hands.left.includes(p) && hands.right.includes(p) ? "hand-both" : hands.left.includes(p) ? "hand-left" : "hand-right");
             }
-            this.caption.textContent = n == null ? "本次练习完成" : "当前音 " + PianoCore.name(n);
-            this.container.setAttribute("aria-label", "C4 到 C6 参考键盘" + (n == null ? "" : "，当前音 " + PianoCore.name(n)));
+            const names = (a) => a.map(PianoCore.name).join(" + ");
+            this.caption.textContent = "左 " + (names(hands.left) || "休止") + "　右 " + (names(hands.right) || "休止");
+            this.container.setAttribute("aria-label", PianoCore.name(this.min) + " 到 " + PianoCore.name(this.max) + " 双手参考键盘，" + this.caption.textContent);
+          }
+          setTarget(n) {
+            this.setHands({ left: [], right: n == null ? [] : [n] });
           }
           flash(n, ok) {
             this.clear();
@@ -485,7 +659,7 @@
         root.PianoTabletKeyboard = TabletKeyboard;
       })(globalThis);
       (() => {
-        const C = PianoCore, F = PianoFlow, $ = (s) => document.querySelector(s), esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+        const C = PianoCore, F = PianoFlow, H = PianoHands, $ = (s) => document.querySelector(s), esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
         const icons = { score: '<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/>', play: '<path d="m8 5 11 7-11 7Z"/>', pause: '<path d="M8 5v14M16 5v14"/>', headphones: '<path d="M4 14v-3a8 8 0 0 1 16 0v3M4 13h3v7H4zM17 13h3v7h-3z"/>', back: '<path d="m14 5-7 7 7 7"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>', expand: '<path d="M9 4H4v5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>', settings: '<path d="M4 7h16M4 17h16M9 4v6M15 14v6"/>' };
         function icon(name) {
           return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[name] + "</svg>";
@@ -511,7 +685,7 @@
         } catch {
           score = C.validateScore(C.defaultScore);
         }
-        let levels = C.levels(score), progress = {}, view = "home", levelIndex = 0, mode = "rhythm", bpm = 72, rangeStart = 0, rangeEnd = 1, loop = false;
+        let levels = C.levels(score), progress = {}, view = "home", levelIndex = 0, mode = "rhythm", bpm = 72, rangeStart = 0, rangeEnd = 1, loop = false, handPart = "both", handEvents = [], chordDetector = null, chordSpectrum = null;
         let state = "idle", session = null, audio = null, master = null, mic = null, source = null, analyser = null, buffer = null, token = 0, raf = 0, detectInterval = 0, sourceNodes = /* @__PURE__ */ new Set(), onsets = new C.Onsets(), lastPitch = null, toastTimer = 0, calibration = null, drawKey = "", lastHighlighted = -1, flowView = null, flowKey = "", flowBeat = 0, flowTarget = 0, flowLastTime = 0, combo = 0, tabletKeyboard = null;
         function syncTabletKeyboard() {
           var _a, _b;
@@ -520,8 +694,11 @@
           document.querySelector(".tablet-key-setting").hidden = !((_b = window.PianoCompat) == null ? void 0 : _b.tablet);
           if (enabled && !tabletKeyboard) tabletKeyboard = new PianoTabletKeyboard($("#tabletKeyboard"), $("#tabletKeyNote"));
         }
+        function progressKey() {
+          return "progress_" + score.id + (handPart === "right" ? "" : "_" + handPart);
+        }
         function loadProgress() {
-          const raw = read("progress_" + score.id, {});
+          const raw = read(progressKey(), {});
           progress = {};
           if (raw && typeof raw === "object") for (const pair of Object.entries(raw)) {
             const i = pair[0], v = pair[1];
@@ -546,9 +723,9 @@
         function updateSource() {
           $("#heroSong").textContent = score.composer + " · " + score.title;
           $("#headerSong").textContent = score.composer + " · " + score.title;
-          $("#sourceTag").textContent = score.id === C.defaultScore.id ? "双手谱 · 右手跟弹" : score.verified ? "已导入曲谱" : "导入曲谱 · 待核对";
-          $("#sourceDescription").textContent = score.bars.length + " 小节 · " + score.source;
-          $("#sourceNotice").innerHTML = "<strong>曲谱来源</strong><br>" + esc(score.source) + (score.verified ? "" : "。未经原谱核对，不能视为正式作品的准确转录。") + (score.id === C.defaultScore.id ? '<br><a href="https://www.tanqin123.com/qiyue/gangqin/614995.html" target="_blank" rel="noopener noreferrer" style="color:var(--mint)">查看来源：Arioso · BWV 156</a>' : "") + "<br>导入支持 C2–C6、单声部、全音符至十六分音符及单附点。多声部、连音、延音线、反复记号需要先在制谱软件中整理展开。";
+          $("#sourceTag").textContent = score.id === C.defaultScore.id ? handPart === "both" ? "双手跟弹" : handPart === "left" ? "左手跟弹" : "右手跟弹" : score.verified ? "已导入曲谱" : "导入曲谱 · 待核对";
+          $("#sourceDescription").textContent = score.bars.length + " 小节 · " + (H.available(score) ? "双手原谱 · 右手旋律与左手伴奏" : score.source);
+          $("#sourceNotice").innerHTML = "<strong>曲谱来源</strong><br>" + esc(H.available(score) ? "用户指定两页原谱：22 小节右手旋律、左手伴奏及收尾内声部。" : score.source) + (score.verified ? "" : "。未经原谱核对，不能视为正式作品的准确转录。") + (score.id === C.defaultScore.id ? '<br><a href="https://www.tanqin123.com/qiyue/gangqin/614995.html" target="_blank" rel="noopener noreferrer" style="color:var(--mint)">查看来源：Arioso · BWV 156</a>' : "") + "<br>导入支持 C2–C6、单声部、全音符至十六分音符及单附点。多声部、连音、延音线、反复记号需要先在制谱软件中整理展开。";
           $("#scoreLabel").textContent = score.id === C.defaultScore.id ? "ARIOSO / GRAND STAFF" : score.title;
           const keys = ["降C", "降G", "降D", "降A", "降E", "降B", "F", "C", "G", "D", "A", "E", "B", "升F", "升C"];
           $("#scoreMeta").textContent = keys[score.fifths + 7] + " 大调调号 · " + score.meter.join("/") + " 拍 · " + (score.clef === "treble" ? "高音谱号" : "低音谱号") + (score.id === C.defaultScore.id ? " · 双手显示" : "");
@@ -694,7 +871,8 @@
           updateFlowPosition();
         }
         function markFlow(n, status) {
-          flowView == null ? void 0 : flowView.mark(n, status);
+          if (n.events) n.events.forEach((e) => flowView == null ? void 0 : flowView.mark(e, status));
+          else flowView == null ? void 0 : flowView.mark(n, status);
         }
         function gameFeedback(ok, perfect = false) {
           combo = ok ? combo + 1 : 0;
@@ -721,15 +899,30 @@
           }
           flowLastTime = now;
           flowView.setBeat(flowBeat);
+          if (state === "demo" || mode === "rhythm") syncHandKeys(flowBeat);
           updateFlowPosition();
         }
         function notes() {
-          return C.flatten(score, rangeStart, rangeEnd, loop ? 3 : 1);
+          return H.groups(score, rangeStart, rangeEnd, loop ? 3 : 1, H.available(score) ? handPart : "right");
+        }
+        function noteLabel(n) {
+          var _a;
+          return ((_a = n == null ? void 0 : n.pitches) == null ? void 0 : _a.length) > 1 ? n.pitches.map(C.name).join(" + ") : spelling(n);
+        }
+        function syncHandKeys(beat) {
+          var _a, _b;
+          if (tabletKeyboard) {
+            if (H.available(score)) tabletKeyboard.setHands(H.sounding(handEvents, Math.max(0, beat)));
+            else tabletKeyboard.setTarget((_b = (_a = displayTarget()) == null ? void 0 : _a.p) != null ? _b : null);
+          }
         }
         function setTarget(n) {
-          var _a;
-          if (tabletKeyboard) tabletKeyboard.setTarget((_a = n == null ? void 0 : n.p) != null ? _a : null);
-          $("#currentNote").textContent = n ? "下一个音 " + spelling(n) + (n.lap ? " · 第 " + (n.lap + 1) + " 遍" : "") : "本次练习已完成";
+          var _a, _b;
+          if (tabletKeyboard && !(state === "demo" || mode === "rhythm" && ["countin", "practice"].includes(state))) {
+            if (H.available(score)) syncHandKeys((_a = n == null ? void 0 : n.beat) != null ? _a : 0);
+            else tabletKeyboard.setTarget((_b = n == null ? void 0 : n.p) != null ? _b : null);
+          }
+          $("#currentNote").textContent = n ? "下一个音 " + noteLabel(n) + (n.lap ? " · 第 " + (n.lap + 1) + " 遍" : "") : "本次练习已完成";
           drawScore(n);
         }
         function nextPending() {
@@ -747,6 +940,11 @@
           setTarget(i < 0 ? null : session.notes[i]);
         }
         function resetLesson() {
+          handEvents = H.available(score) ? H.events(score, rangeStart, rangeEnd, loop ? 3 : 1, handPart) : [];
+          if (tabletKeyboard) {
+            const range = H.available(score) ? H.keyRange(H.events(score, 0, score.bars.length - 1, 1, "both")) : { min: Math.max(36, Math.floor(Math.min(...score.bars.flat().map((n) => n.p)) / 12) * 12), max: 84 };
+            tabletKeyboard.setRange(range.min, range.max);
+          }
           session = null;
           drawKey = "";
           flowKey = "";
@@ -774,6 +972,8 @@
           rangeEnd = fragment != null ? fragment : l.bars.at(-1);
           bpm = l.bpm;
           loop = false;
+          $("#practiceHands").value = H.available(score) ? handPart : "right";
+          $("#practiceHands").disabled = !H.available(score);
           $("#loopButton").setAttribute("aria-pressed", "false");
           $("#tempo").value = bpm;
           $("#tempoValue").textContent = bpm + " BPM";
@@ -798,9 +998,10 @@
           $("#playText").textContent = busy ? "连接麦克风…" : running ? "暂停" : paused ? "继续练习" : "开始练习";
           $("#playButton").querySelector("[data-icon]").innerHTML = icon(running ? "pause" : "play");
           $("#playButton").disabled = busy;
-          $("#demoText").textContent = state === "demo" ? "停止示范" : "旋律示范";
+          $("#demoText").textContent = state === "demo" ? "停止示范" : handPart === "both" && H.available(score) ? "双手示范" : handPart === "left" && H.available(score) ? "左手示范" : "右手示范";
           $("#demoButton").classList.toggle("active", state === "demo");
-          for (const s of ["#tempo", "#rangeStart", "#rangeEnd", "#loopButton", "#waitMode", "#rhythmMode"]) $(s).disabled = ["starting", "practice", "countin", "paused", "calibrating"].includes(state);
+          for (const s of ["#tempo", "#rangeStart", "#rangeEnd", "#loopButton", "#waitMode", "#rhythmMode", "#practiceHands"]) $(s).disabled = ["starting", "practice", "countin", "paused", "calibrating"].includes(state);
+          $("#practiceHands").disabled = $("#practiceHands").disabled || !H.available(score);
           $("#demoButton").disabled = ["starting", "practice", "countin", "paused", "calibrating"].includes(state);
           $("#countdown").classList.toggle("hidden", !["countin", "paused"].includes(state));
         }
@@ -836,10 +1037,10 @@
           o.start(when);
           o.stop(when + dur + 0.01);
         }
-        function piano(p, t, d) {
+        function piano(p, t, d, volume = 0.26) {
           for (const pair of [[1, 0.26], [2, 0.07], [3, 0.025], [4, 0.012]]) {
             const h = pair[0], g = pair[1];
-            trackedOsc(C.freq(p) * h, t, Math.max(0.08, d + 0.12), g, h === 1 ? "triangle" : "sine");
+            trackedOsc(C.freq(p) * h, t, Math.max(0.08, d + 0.12), g * volume / 0.26, h === 1 ? "triangle" : "sine");
           }
         }
         function click(t, accent = false) {
@@ -855,6 +1056,8 @@
           sourceNodes.clear();
         }
         function stopMic() {
+          chordDetector = null;
+          chordSpectrum = null;
           if (detectInterval) clearInterval(detectInterval);
           detectInterval = 0;
           if (mic) mic.getTracks().forEach((t) => t.stop());
@@ -883,7 +1086,7 @@
           $("#calibrateButton").textContent = "开始校准";
           updateButtons();
         }
-        async function connectMic(myToken) {
+        async function connectMic(myToken, polyphonic = H.available(score) && handPart !== "right") {
           var _a;
           if (!((_a = navigator.mediaDevices) == null ? void 0 : _a.getUserMedia)) throw Error(window.isSecureContext ? "当前浏览器不支持麦克风。" : "麦克风需要 HTTPS 或本机 localhost；局域网 HTTP 无法授权。");
           let stream;
@@ -901,10 +1104,14 @@
           mic = stream;
           source = audio.createMediaStreamSource(stream);
           analyser = audio.createAnalyser();
-          analyser.fftSize = 4096;
+          analyser.fftSize = polyphonic ? 8192 : 4096;
           analyser.smoothingTimeConstant = 0;
           source.connect(analyser);
           buffer = new Float32Array(analyser.fftSize);
+          if (analyser.fftSize === 8192) {
+            chordDetector = new PianoChords(audio.sampleRate, 8192, 43, 83);
+            chordSpectrum = new Float32Array(analyser.frequencyBinCount);
+          }
           onsets.reset();
           $("#micStatus").classList.add("on");
           $("#micText").textContent = "正在聆听";
@@ -919,6 +1126,13 @@
           const rms = Math.sqrt(energy / buffer.length);
           document.querySelectorAll(".meter i").forEach((e, i) => e.style.height = Math.min(15, 3 + rms * (140 + i * 35)) + "px");
           const threshold = settings.threshold / 1e3;
+          if (chordDetector && chordSpectrum) {
+            analyser.getFloatFrequencyData(chordSpectrum);
+            const at2 = audio.currentTime - buffer.length / (2 * audio.sampleRate);
+            const attacks = chordDetector.update(chordSpectrum, at2, threshold);
+            handleChordFrame(at2, attacks);
+            return;
+          }
           const p = rms > threshold * 0.55 ? C.yin(buffer, audio.sampleRate) : null;
           lastPitch = p;
           const at = audio.currentTime - buffer.length / (2 * audio.sampleRate);
@@ -975,6 +1189,50 @@
           updateCount();
           if (nextPending() < 0 && mode === "wait") finish();
         }
+        function handleChordFrame(at, attacks) {
+          var _a;
+          if (state !== "practice" || !session || !chordDetector) return;
+          const s = session;
+          let index = nextPending();
+          if (index < 0) return;
+          const adjusted = at - settings.latency / 1e3, window2 = 0.18;
+          if (mode === "rhythm") {
+            let best = Infinity, candidate = -1;
+            s.notes.forEach((n2, i) => {
+              if (s.status[i] === "pending") {
+                const d = Math.abs(adjusted - (s.t0 + n2.beat * s.spb));
+                if (d < best) {
+                  best = d;
+                  candidate = i;
+                }
+              }
+            });
+            if (candidate < 0 || best > window2 + 0.08) return;
+            index = candidate;
+          }
+          const n = s.notes[index], target = s.t0 + n.beat * s.spb;
+          const matched = chordDetector.match(n.pitches, mode === "rhythm" ? target - window2 + settings.latency / 1e3 : s.lastChordTime || s.startedAt - 0.18, mode === "rhythm" ? target + window2 + settings.latency / 1e3 : at + 0.05);
+          if (matched != null) {
+            const dt = mode === "rhythm" ? matched - settings.latency / 1e3 - target : 0;
+            s.status[index] = "hit";
+            s.result.hit++;
+            if (mode === "rhythm") s.result.errors.push(dt);
+            s.lastChordTime = at + 1e-3;
+            s.lastHitAt = at;
+            chordDetector.consume();
+            markFlow(n, "hit");
+            gameFeedback(true, mode === "rhythm" && Math.abs(dt) < 0.06);
+            feedback("✓ " + noteLabel(n) + (mode === "rhythm" ? " · 和弦命中" : " · 很好，继续。"), "good");
+            updateCount();
+            if (nextPending() < 0 && mode === "wait") finish();
+          } else if (attacks.length && attacks.some((p) => !n.pitches.includes(p)) && at - (s.lastWrongAt || 0) > 0.18) {
+            const sounding = H.sounding(handEvents, mode === "rhythm" ? (at - s.t0) / s.spb : n.beat), allowed = sounding.left.concat(sounding.right, n.pitches);
+            if (at - ((_a = s.lastHitAt) != null ? _a : -Infinity) > 0.28 && attacks.every((p) => !allowed.includes(p))) {
+              s.lastWrongAt = at;
+              feedback("当前请弹 " + noteLabel(n), "");
+            }
+          }
+        }
         function scheduleMetronome(s, from) {
           const step = s.spb * 4 / score.meter[1], count = (rangeEnd - rangeStart + 1) * score.meter[0] * (loop ? 3 : 1);
           for (let k = 0; k < count; k++) {
@@ -995,7 +1253,7 @@
             if (my !== token) return;
             const now = audio.currentTime;
             const ns = resume && old ? old.notes : notes(), spb = 60 / bpm;
-            session = resume && old ? old : { notes: ns, status: ns.map(() => "pending"), result: { hit: 0, wrong: 0, miss: 0, total: ns.length, errors: [], bars: Object.fromEntries(Array.from({ length: rangeEnd - rangeStart + 1 }, (_, i) => [rangeStart + i, { wrong: 0, miss: 0 }])) }, spb, t0: 0, end: 0, pausedOffset: 0 };
+            session = resume && old ? old : { notes: ns, status: ns.map(() => "pending"), result: { hit: 0, wrong: 0, miss: 0, total: ns.length, errors: [], bars: Object.fromEntries(Array.from({ length: rangeEnd - rangeStart + 1 }, (_, i) => [rangeStart + i, { wrong: 0, miss: 0 }])) }, spb, t0: 0, end: 0, pausedOffset: 0, startedAt: now };
             const s = session;
             s.resuming = resume;
             if (mode === "rhythm") {
@@ -1050,7 +1308,8 @@
             flowTarget = 0;
             lastHighlighted = -1;
             session = { notes: ns, spb, t0, end: t0 + (rangeEnd - rangeStart + 1) * score.meter[0] * 4 / score.meter[1] * (loop ? 3 : 1) * spb };
-            for (const n of ns) piano(n.p, t0 + n.beat * spb, n.d * spb * 0.85);
+            const demoNotes = H.available(score) ? handEvents : ns;
+            for (const n of demoNotes) piano(n.p, t0 + n.beat * spb, n.d * spb * 0.96, n.hand === "left" ? 0.18 : 0.26);
             state = "demo";
             drawKey = "";
             feedback("听示范 · " + bpm + " BPM · 可随时停止");
@@ -1079,7 +1338,7 @@
             if (idx >= 0 && idx !== lastHighlighted) {
               lastHighlighted = idx;
               setTarget(s.notes[idx]);
-              $("#currentNote").textContent = "示范 " + spelling(s.notes[idx]);
+              $("#currentNote").textContent = "示范 " + noteLabel(s.notes[idx]);
               $("#noteCounter").textContent = idx + 1 + " / " + s.notes.length;
               $("#lessonProgress").style.width = (idx + 1) / s.notes.length * 100 + "%";
             }
@@ -1104,7 +1363,7 @@
             }
             if (state === "practice" && mode === "rhythm") {
               let changed = false;
-              for (let i = 0; i < s.notes.length; i++) if (s.status[i] === "pending" && now > s.t0 + s.notes[i].beat * s.spb + 0.14 + Math.max(0, settings.latency) / 1e3 + 0.075) {
+              for (let i = 0; i < s.notes.length; i++) if (s.status[i] === "pending" && now > s.t0 + s.notes[i].beat * s.spb + (chordDetector ? 0.18 : 0.14) + Math.max(0, settings.latency) / 1e3 + 0.075) {
                 s.status[i] = "miss";
                 s.result.miss++;
                 s.result.bars[s.notes[i].bar].miss++;
@@ -1132,16 +1391,18 @@
           session = s;
           const fullRange = rangeStart === levels[levelIndex].bars[0] && rangeEnd === levels[levelIndex].bars.at(-1);
           if (g.passed && fullRange) progress[levelIndex] = Math.max(progress[levelIndex] || 0, g.stars);
-          write("progress_" + score.id, progress);
+          write(progressKey(), progress);
           $("#resultLabel").textContent = mode === "wait" ? "MELODY PRACTICE / 等音练习" : "RHYTHM PRACTICE / 节奏练习";
           $("#resultStars").textContent = "★".repeat(g.stars) + "☆".repeat(3 - g.stars);
           $("#resultStars").setAttribute("aria-label", g.stars + " 星");
           $("#resultTitle").textContent = g.passed ? g.stars === 3 ? "这一遍，很有感觉。" : "又向前迈了一步。" : "慢一点，再来一次。";
           $("#accuracyStat").textContent = Math.round(g.accuracy * 100) + "%";
           $("#rhythmStat").textContent = g.rhythm == null ? "自由" : Math.round(g.rhythm * 100) + "%";
+          $("#accuracyLabel").textContent = handPart === "right" || !H.available(score) ? "音符准确率" : "音符组命中率";
           $("#rhythmStatLabel").textContent = g.rhythm == null ? "等音模式不评节奏" : "节奏稳定度";
           $("#notesStat").textContent = s.result.hit + " / " + s.result.total;
-          $("#resultNote").textContent = "错音 / 额外起音 " + s.result.wrong + " 次 · 漏弹 " + s.result.miss + " 个。" + (g.passed ? fullRange ? "已记录本关成绩。" : "片段练习已完成；完整练习本关后记录关卡星级。" : "准确率达到 80% 且综合分达到 70 分可通过。");
+          $("#resultNote").textContent = (handPart === "both" ? "双手" : handPart === "left" ? "左手" : "右手") + " · 错音 / 额外起音 " + s.result.wrong + " 次 · 漏弹 " + s.result.miss + " 个。" + (g.passed ? fullRange ? "已记录本关成绩。" : "片段练习已完成；完整练习本关后记录关卡星级。" : "准确率达到 80% 且综合分达到 70 分可通过。");
+          if (handPart !== "right" && H.available(score)) $("#resultNote").textContent = (handPart === "both" ? "双手" : "左手") + " · 命中 " + s.result.hit + " 组，漏弹 " + s.result.miss + " 组。" + (g.passed ? fullRange ? "已记录本关成绩。" : "片段练习已完成；完整练习本关后记录关卡星级。" : "命中率达到 80% 且综合分达到 70 分可通过。");
           $("#review").innerHTML = Object.entries(s.result.bars).map((pair) => {
             const bar = pair[0], v = pair[1];
             return '<button class="' + (v.wrong || v.miss ? "problem" : "") + '" data-review="' + bar + '">第 ' + (+bar + 1) + " 小节" + (v.wrong || v.miss ? " · " + (v.wrong + v.miss) + " 处待练" : " ✓") + "</button>";
@@ -1189,7 +1450,7 @@
           try {
             await ensureAudio();
             if (my !== token) return;
-            if (!await connectMic(my)) return;
+            if (!await connectMic(my, false)) return;
             const start = audio.currentTime + 1.1, times = Array.from({ length: 8 }, (_, i) => start + i * 0.75);
             calibration = { times, used: /* @__PURE__ */ new Set(), errors: [], end: times.at(-1) + 0.6 };
             for (const t of times) click(t, true);
@@ -1280,9 +1541,11 @@
             const next = C.validateScore(data);
             stopEverything();
             score = next;
+            if (!H.available(score)) handPart = "right";
+            else if (["left", "right", "both"].includes(raw.handPart)) handPart = raw.handPart;
             write("score", score);
             levels = C.levels(score);
-            if (raw.score && raw.progress && typeof raw.progress === "object") write("progress_" + score.id, raw.progress);
+            if (raw.score && raw.progress && typeof raw.progress === "object") write(progressKey(), raw.progress);
             if (raw.score && raw.settings) {
               settings = C.settings(raw.settings);
               saveSettings();
@@ -1347,6 +1610,13 @@
         $("#demoButton").onclick = demo;
         $("#waitMode").onclick = () => changeMode("wait");
         $("#rhythmMode").onclick = () => changeMode("rhythm");
+        $("#practiceHands").onchange = (e) => {
+          stopEverything();
+          handPart = e.target.value;
+          loadProgress();
+          updateSource();
+          resetLesson();
+        };
         $("#tempo").oninput = (e) => {
           if (state === "demo") stopEverything();
           bpm = +e.target.value;
@@ -1439,10 +1709,10 @@
           renderHome();
           setView("home");
           $("#settingsDialog").close();
-          toast("已恢复 Arioso 右手旋律，其他曲目的进度仍保留。");
+          toast("已恢复 Arioso 双手曲谱，其他曲目的进度仍保留。");
         };
         $("#exportButton").onclick = () => {
-          const blob = new Blob([JSON.stringify({ version: 2, score, progress, settings }, null, 2)], { type: "application/json" }), a = document.createElement("a"), url = URL.createObjectURL(blob);
+          const blob = new Blob([JSON.stringify({ version: 3, score, progress, settings, handPart }, null, 2)], { type: "application/json" }), a = document.createElement("a"), url = URL.createObjectURL(blob);
           a.href = url;
           a.download = "piano-practice-backup.json";
           a.click();

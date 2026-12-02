@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Piano · Arioso BWV 156",
   "short_name": "Piano 练习",
-  "description": "巴赫 Arioso BWV 156：双手大谱表、流动音符、等音与节奏游戏。",
+  "description": "巴赫 Arioso BWV 156：双手跟弹、分色键盘、流动音符与节奏游戏。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

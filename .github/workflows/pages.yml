@@ -26,6 +26,7 @@ jobs:
         run: |
           node tests/core.test.cjs
           node tests/flow.test.cjs
+          node tests/hands.test.cjs
           node tests/compat.test.cjs
       - name: Assemble static site
         run: |

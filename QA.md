@@ -46,3 +46,14 @@
 - 设置/原谱弹窗回退、遮罩、Esc 关闭、FileReader 导入均通过；模拟音频经真实 AnalyserNode → 音高检测 → 判定 → 成绩，准确率100%。
 - WebKit 测试使用页面级 MediaDevices 提供器与已解锁的合成 AudioContext；这不是实际 iOS 12.5 硬件或真琴验证。
 - 机器结果：output/browser-ipad-webkit-results.json；截图：output/playwright/ipad-fixed-final.png 及 ipad-legacy-*.png。
+
+
+## 双手演奏与分色键盘验证（2026-12-02）
+
+- 新增 12 项数据与和弦算法检查通过。左右手数据与嵌入模块一致；22 小节左手包含独立低音和同时发声的和弦；第20小节左手高音 C4、第22小节右手内声部 D4 已对照原图复核。
+- 44.1/48kHz 共 118 个和弦/采样率组合可识别；155 个逐一删掉必弹音的输入均未误算完整和弦；只弹右手而缺左手、只含低音及其谐波的输入不会满足对应双手目标。
+- WebKit 与 Chromium 各 27 项双手浏览器验证通过：默认双手、C2–C6 全音域、左蓝右绿、持续低音/和弦/旋律同时高亮、分手切换、双手示范实际调度两个声部的频率。
+- 模拟音频通过真实 AnalyserNode / FFT → 谐波拟合 → 多音起音 → 分组评分，双手与左手首小节等音模式完成率 100%；双手节奏模式各组全部命中。缺失左手时不推进。
+- 1024×768、1024×600、768×1024、844×390、667×375 双手选择与参考键盘控件完整可见；iOS 12 API 回退开启时无脚本异常。
+- 原有 WebKit iPad 37 项回归通过。多音识别的真实钢琴/踏板表现仍需用户真机验证，和弦模式不宣称识别所有额外错音。
+- 结果：output/browser-hands-webkit.json、output/browser-hands-chromium.json。双手配色截图：output/playwright/ipad-two-hands.png。

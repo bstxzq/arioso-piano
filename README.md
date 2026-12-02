@@ -26,20 +26,22 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 - 曲目：J. S. Bach，Arioso（BWV 156）。
 - 用户指定谱源：https://www.tanqin123.com/qiyue/gangqin/614995.html
-- 22 小节，G 大调调号，4/4 拍。按页面两张谱图手工转录右手主旋律，共 88 个独立起音；同音延音线合并起音，但在谱面中保留。
-- 第 21–22 小节仅取持续的最高声部旋律，不计入下方内声部；左手、踏板、力度、原谱指法请通过顶部“查看双手原谱”参照。
-- 练习页直接显示原谱的左右手大谱表，保留左手和弦、内声部、指法及踏板。识音和评分仍针对右手主旋律；“旋律示范”也播放右手旋律。
+- 22 小节，G 大调调号，4/4 拍。按页面两张谱图手工转录右手主旋律为 88 个独立起音；同音延音线合并起音，但在谱面中保留。左右手数据分别按原谱转录，左手和弦按同时发声的多个音保存。
+- 双手模式包含第 21–22 小节右手内声部及左手伴奏；“右手”模式保留原来的主旋律练习，便于分步学习。踏板、力度和原谱指法请通过顶部“查看双手原谱”参照。
+- 练习页直接显示原谱的左右手大谱表，保留左手和弦、内声部、指法及踏板。默认双手示范与双手跟弹，可在“练习声部”中选择右手、左手或双手。键盘左手蓝色、右手绿色；同时持续的低音、和弦与旋律都按各自时值显示。
 - 原图保留在 scores/；scores/ribbon/ 的双手分小节谱图由 scripts/build_score_ribbon.py 从原谱生成，未根据单声部数据臆造左手。scores/arioso-ribbon.json 与 score-flow.js 保存谱面坐标，用于对齐音频时钟。
-- 右手识音数据在 scores/arioso-right-hand.json，piano-core.js 中也内嵌该数据。更换曲目需同步 const defaultScore 与谱带坐标，然后运行 npm run build。
+- 右手主旋律在 scores/arioso-right-hand.json / piano-core.js，左手及右手内声部在 scores/arioso-hands.json / piano-hands.js。更换数据后运行 npm run build。
 - 默认 60–68 BPM 为教学速度，原谱只标 Andante moderato，没有印刷具体 BPM。
 
 ## 功能
 
-- 手机隐藏参考键盘，保留大谱面。iPad（含桌面网站标识模式）默认显示 C4–C6 参考键盘，跟随当前目标和示范高亮；可在设置中隐藏。键盘仅作参考，不接收触屏弹奏。
+- 手机隐藏参考键盘，保留大谱面。iPad（含桌面网站标识模式）默认显示 C2–C6 参考键盘，跟随当前目标和示范高亮；可在设置中隐藏。键盘仅作参考，不接收触屏弹奏。
+- 右手、左手和双手成绩分别保存，单手成绩不会误算为双手通过。
 - 默认节奏游戏：音符从右向左流经固定绿色演奏线；长音期间持续平滑流动。
 - 等音练习：不评节奏，等待当前音；弹对后谱带平滑前进，错音不推进。
 - 命中后高亮对应音符，显示命中/完美提示与连续命中计数，错音或漏音中断连击。
-- 节奏练习：一小节预备拍，按音高 ±50 cents、起音 ±140ms 判定。长音长度不评分。
+- 节奏练习：一小节预备拍。右手主旋律按音高 ±50 cents、起音 ±140ms 判定；左手/双手用频谱谐波拟合检查整组必弹音与起音（±180ms），不能只弹和弦中的一个音。长音保持长度不评分。
+- 和弦模式统计谱内音符组命中和漏弹，不把额外频率直接计为错音，以减少踏板与谐波造成的误扣分。真实钢琴、重踏板、较弱旋律声部及噪声可能影响多音识别，建议戴耳机并先分手练习。
 - 同一速度控制用于示范与跟弹。示范可停止，离开或切后台会停止；练习切后台或转竖屏自动暂停。
 - 暂停后恢复会重新给预备拍，暂停期间不记漏音。
 - 任选连续小节，循环 3 遍；结果页可点击错误小节复练。片段练习不会误记为整个关卡通过。
@@ -57,7 +59,7 @@ npm run build
 npm test
 ```
 
-修改 browser-compat.js、piano-core.js、piano-app.js、score-flow.js 或 tablet-keyboard.js 后需要重新构建 app-compat.js。发布包和开发源码都保存在仓库中，工作流会重新构建并检查一致性。
+修改 browser-compat.js、piano-core.js、piano-app.js、score-flow.js 、piano-hands.js、chord-detector.js 或 tablet-keyboard.js 后需要重新构建 app-compat.js。发布包和开发源码都保存在仓库中，工作流会重新构建并检查一致性。
 
 旧版适配包括 100vh / 实际可视高度回退、无 flex-gap 间距回退、SVG 图片 xlink 引用、dialog 弹窗回退、Array/String.at / flat / Object.fromEntries / Blob.text / globalThis 补齐，以及 optional chaining 等语法转换。
 
@@ -69,6 +71,7 @@ playwright-cli -s=piano run-code --filename tests/browser-qa.js --raw
 playwright-cli -s=piano run-code --filename tests/browser-extra.js --raw
 playwright-cli -s=piano run-code --filename tests/browser-flow.js --raw
 playwright-cli -s=piano run-code --filename tests/browser-ipad.js --raw
+playwright-cli -s=piano run-code --filename tests/browser-hands.js --raw
 ```
 
 浏览器测试用合成麦克风输入，覆盖真实 AnalyserNode → YIN → 起音 → 判定 → 结果流程，不是直接调用命中函数。请勿把浏览器模拟验证视为 iOS 真机或真钢琴验证。
